@@ -1,0 +1,187 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="active breadcrumb-item">Bookings</li>
+</ul>
+
+<div class="container-fluid bg-body">
+    <div class="row justify-content-end my-2">
+        <div class="col-2">
+            <!-- <button class="btn btn-success" (click)="exportReport($event)">
+                <span>Export</span>
+                <span>
+                    <fa-icon
+                        [icon]="fontIcons['faFileExport']"
+                        class="mx-2 text-light cursor-pointer"
+                    ></fa-icon>
+                </span>
+            </button> -->
+        </div>
+        <!-- <div class="form-group col-2">
+            <select
+                class="form-select form-select-sm"
+                [(ngModel)]="customerType"
+                name="customerType"
+                placeholder="Booking Type"
+                (ngModelChange)="onSelectChange()"
+            >
+                <option value="showall">Show All</option>
+                <option value="go2wash">Go2wash</option>
+                <option value="direct">Direct</option>
+            </select>
+        </div> -->
+        <div class="form-group col-2">
+            <select
+                class="form-select form-select-sm"
+                [(ngModel)]="selectedVendor"
+                name="selectedVendor"
+                placeholder="Filter Vendor"
+                (ngModelChange)="onSelectChange()"
+            >
+                <option value="" disabled selected>Filter By Vendor</option>
+                <option *ngFor="let vendor of vendors" [value]="vendor._id">
+                    {{ vendor.shopName }}
+                </option>
+            </select>
+        </div>
+        <!-- <div class="form-group col-2">
+            <select
+                class="form-select form-select-sm"
+                [(ngModel)]="selectedCustomer"
+                (ngModelChange)="onSelectChange()"
+                name="selectedCustomer"
+                placeholder="Filter Customer"
+            >
+                <option value="" disabled selected>Filter By Customer</option>
+                <option
+                    *ngFor="let customer of customers"
+                    [value]="customer._id"
+                >
+                    {{
+                        customer.displayName || customer.name || customer.email
+                    }}
+                </option>
+            </select>
+        </div> -->
+    </div>
+    <div>
+        <ngx-table
+            [data]="data"
+            #table
+            [configuration]="configuration"
+            [columns]="columns"
+            [detailsTemplate]="detailsTemplate"
+        >
+            <ng-template let-row let-index="index">
+                <td>
+                    <div>{{ row.referenceId || "--" }}</div>
+                </td>
+                <td>
+                    <div>
+                        {{ row.requestBy.displayName || row.requestBy.name }}
+                    </div>
+                </td>
+                <td>
+                    <div>
+                        {{ row.requestBy.phoneNumber }}
+                    </div>
+                </td>
+                <td>
+                    <div>{{ row.requestTo.shopName }}</div>
+                </td>
+                <td>
+                    <div>{{ row.date | date: "mediumDate" }}</div>
+                </td>
+                <td>
+                    <div>
+                        {{ row.timeslot || (row.date | date: "hh:mm a") }}
+                    </div>
+                </td>
+                <td>
+                    <div>{{ row.requestStatus }}</div>
+                </td>
+                <td>
+                    <div>{{ row.servicedBy || "--" }}</div>
+                </td>
+                <td>
+                    <div>
+                        <fa-icon
+                            [icon]="
+                                toggledRows.has(index)
+                                    ? fontIcons['faArrowUp']
+                                    : fontIcons['faArrowDown']
+                            "
+                            class="bg-success p-2 rounded-1 text-light cursor-pointer"
+                            (click)="expandRow($event, index)"
+                        ></fa-icon>
+                    </div>
+                </td>
+            </ng-template>
+        </ngx-table>
+    </div>
+</div>
+
+<ng-template #detailsTemplate let-row>
+    <div class="panel panel-default my-3">
+        <div class="panel-body">
+            <div class="row justify-content-around">
+                <div class="col-md-5 border shadow-sm">
+                    <div>
+                        <div class="fs-6 fw-bold">Services</div>
+                        <div *ngIf="row.service?.length">
+                            <ol *ngFor="let service of row.service">
+                                <li>
+                                    {{ service.serviceName }}
+                                </li>
+                                <ul>
+                                    <li
+                                        *ngFor="
+                                            let serviceName of service.serviceIncludes.split(
+                                                ','
+                                            )
+                                        "
+                                    >
+                                        {{ serviceName }}
+                                    </li>
+                                </ul>
+                            </ol>
+                        </div>
+                        <span *ngIf="!row.service?.length"
+                            >No Services added</span
+                        >
+                    </div>
+                    <div *ngIf="row.serviceAmount">
+                        <div class="fs-6 fw-bold">Service Cost</div>
+                        <span>{{ row.serviceAmount | currency: "INR" }}</span>
+                    </div>
+                </div>
+                <div class="col-md-5 border shadow-sm">
+                    <div class="fs-6 fw-bold">Car Details</div>
+                    <div class="row mt-0">
+                        <div class="col-4 mt-0">
+                            <span class="fs-6 fw-normal"> Car Type: </span>
+                        </div>
+                        <div class="col-8 mt-0">
+                            {{ row.carInfo.type || "--" }}
+                        </div>
+                        <div class="col-4 mt-0">
+                            <span class="fs-6 fw-normal">
+                                Car Brand & Model:
+                            </span>
+                        </div>
+                        <div class="col-8 mt-0">
+                            {{ row.carInfo.brand }} - {{ row.carInfo.model }}
+                        </div>
+                        <div class="col-4 mt-0">
+                            <span class="fs-6 fw-normal">
+                                Registration No:
+                            </span>
+                        </div>
+                        <div class="col-8 mt-0">
+                            {{ row.carInfo.registrationNo }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

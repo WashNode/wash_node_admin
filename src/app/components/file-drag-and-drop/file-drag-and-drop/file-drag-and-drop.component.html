@@ -1,0 +1,68 @@
+<div class="row">
+    <div class="dropzone">
+        <h2>{{ labelName }}</h2>
+        <span></span>
+        <a class="form-add-list" *ngIf="selectedFiles && selectedFiles.length"
+            >Selected {{ labelName.toLowerCase() }}
+            {{ selectedFiles.length }}</a
+        >
+        <div>
+            <ngx-file-drop
+                dropZoneLabel="''"
+                (onFileDrop)="onFileDropped($event)"
+                [directory]="false"
+                [multiple]="false"
+                [accept]="allowedMimeTypes"
+                [disabled]="true"
+            >
+                <ng-template
+                    ngx-file-drop-content-tmp
+                    let-openFileSelector="openFileSelector"
+                >
+                    <input
+                        type="file"
+                        name=""
+                        id=""
+                        class="d-none"
+                        [accept]="allowedMimeTypes"
+                        [multiple]="selectType"
+                        (change)="onSelectImage($event)"
+                        #chooseUploadFile
+                    />
+                    <div class="d-flex align-items-center flex-column">
+                        <div>
+                            <fa-icon
+                                [icon]="fontIcons['faUpload']"
+                                class="text-success fs-2"
+                            ></fa-icon>
+                        </div>
+                        <!-- <div class="drag-drop cursor-pointer text-success">
+                            Drag and drop your file here
+                        </div> -->
+                        <div class="my-2 text-success">
+                            Upload the vendor images
+                        </div>
+                        <div class="my-2">
+                            <button
+                                type="button"
+                                class="btn-success btn"
+                                (click)="chooseFile()"
+                                [disabled]="isFileUploading"
+                            >
+                                Choose file from computer
+                            </button>
+                        </div>
+                    </div>
+                </ng-template>
+            </ngx-file-drop>
+        </div>
+        <div>
+            <span class="text-primary"
+                >Allow fle types: {{ replaceDot(allowedMimeTypes) }}</span
+            >
+        </div>
+        <span *ngIf="submitted && !isImageChanged" class="error-block"
+            >Please add {{ labelName.toLowerCase() }}.</span
+        >
+    </div>
+</div>

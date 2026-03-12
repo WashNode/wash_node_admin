@@ -1,0 +1,323 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="breadcrumb-item"><a routerLink="/vendors">Vendors</a></li>
+    <li class="active breadcrumb-item">{{ type }}</li>
+</ul>
+
+<div class="container-fluid bg-light p-3">
+    <form #vendorForm="ngForm" (submit)="onSubmit(vendorForm)" class="row">
+        <div class="form-group col-6">
+            <label for="shopName" class="col-form-label">Shop Name</label>
+            <input
+                type="text"
+                required
+                #shopName="ngModel"
+                [ngModel]="vendor.shopName"
+                class="form-control"
+                placeholder="Shop Name"
+                name="shopName"
+            />
+            <span
+                class="help-block"
+                *ngIf="vendorForm.submitted && shopName.invalid"
+            >
+                {{ shopName.invalid ? "Shop Name is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="ownerName" class="col-form-label">Owner Name</label>
+            <input
+                type="text"
+                required
+                #ownerName="ngModel"
+                class="form-control"
+                placeholder="Owner Name"
+                name="ownerName"
+                [ngModel]="vendor.ownerName"
+            />
+            <span
+                class="help-block"
+                *ngIf="vendorForm.submitted && ownerName.invalid"
+            >
+                {{ ownerName.invalid ? "Owner Name is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="email" class="col-form-label">Email</label>
+            <input
+                type="text"
+                required
+                #email="ngModel"
+                class="form-control"
+                placeholder="Email"
+                name="email"
+                [ngModel]="vendor.email"
+            />
+            <span
+                class="help-block"
+                *ngIf="vendorForm.submitted && email.invalid"
+            >
+                {{ email.invalid ? "Email is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="phoneNumber" class="col-form-label">Phone Number</label>
+            <input
+                type="text"
+                required
+                #phoneNumber="ngModel"
+                class="form-control"
+                placeholder="Phone Number"
+                name="phoneNumber"
+                [ngModel]="vendor.phoneNumber"
+            />
+            <span
+                class="help-block"
+                *ngIf="vendorForm.submitted && phoneNumber.invalid"
+            >
+                {{ phoneNumber.invalid ? "Phone Number is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-12">
+            <label for="address" class="col-form-label">Address</label>
+            <textarea
+                name="address"
+                #address="ngModel"
+                class="form-control"
+                placeholder="Address"
+                id=""
+                cols="30"
+                rows="3"
+                required=""
+                [ngModel]="vendor.address"
+            ></textarea>
+            <span
+                class="help-block"
+                *ngIf="vendorForm.submitted && address.invalid"
+            >
+                {{ address.invalid ? "Address is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="establishmentYear" class="col-form-label"
+                >Establishment Year</label
+            >
+            <input
+                type="month"
+                required
+                #establishmentYear="ngModel"
+                class="form-control"
+                placeholder="Establishment Year"
+                name="establishmentYear"
+                [ngModel]="vendor.establishmentYear"
+            />
+            <span
+                class="help-block"
+                *ngIf="vendorForm.submitted && establishmentYear.invalid"
+            >
+                {{
+                    establishmentYear.invalid
+                        ? "Establishment Year is required"
+                        : ""
+                }}
+            </span>
+        </div>
+
+        <div class="form-group col-6">
+            <label for="zone" class="col-form-label">Zone</label>
+            <select
+                class="form-control"
+                required
+                #zone="ngModel"
+                [ngModel]="vendor.zone"
+                name="zone"
+                multiple
+            >
+                <option default selected disabled value="">
+                    Please select zone
+                </option>
+                <option *ngFor="let zone of zones" [value]="zone.zoneName">
+                    {{ zone.zoneName }}
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group col-12 my-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <label for="services" class="col-form-label"
+                    ><b>Services</b></label
+                >
+                <div
+                    *ngIf="
+                        vendorServices.length < allServices.length &&
+                        vendorServices.length
+                    "
+                >
+                    <button
+                        class="btn btn-success"
+                        type="button"
+                        (click)="addNewService($event)"
+                    >
+                        + Add Service
+                    </button>
+                </div>
+            </div>
+            <div
+                *ngIf="vendorServices.length"
+                class="vendor-services border my-2 p-2"
+            >
+                <div
+                    *ngFor="let vendorService of vendorServices"
+                    class="row my-2"
+                >
+                    <div class="col-3">
+                        <select
+                            class="form-control"
+                            [(ngModel)]="vendorService.serviceId"
+                            (ngModelChange)="vendorServiceSelected($event)"
+                            name="services"
+                            *ngIf="!vendorService.serviceName"
+                        >
+                            <option default selected disabled value="">
+                                Please select service
+                            </option>
+                            <option
+                                *ngFor="let service of getServicesToSelect()"
+                                [value]="service._id"
+                            >
+                                {{ service.serviceName }}
+                            </option>
+                        </select>
+                        <input
+                            type="text"
+                            [name]="vendorService.serviceId + '_name'"
+                            [(ngModel)]="vendorService.serviceName"
+                            *ngIf="vendorService.serviceName"
+                            disabled
+                        />
+                    </div>
+                    <div class="col-6">
+                        <textarea
+                            [name]="
+                                vendorService.serviceId + '_serviceIncludes'
+                            "
+                            [(ngModel)]="vendorService.serviceIncludes"
+                            placeholder="Service Includes (Services by comma splitter)"
+                            cols="30"
+                            rows="3"
+                            class="w-100 form-control resize-none"
+                        ></textarea>
+                    </div>
+                    <div class="col-1">
+                        <input
+                            type="text"
+                            [name]="vendorService.serviceId + '_servicePrice'"
+                            [(ngModel)]="vendorService.servicePrice"
+                            class="form-control"
+                        />
+                    </div>
+                    <div class="col-1 flex-column text-center">
+                        <input
+                            type="checkbox"
+                            class="cursor-pointer"
+                            [name]="vendorService.serviceId + '_isMinAmount'"
+                            [(ngModel)]="vendorService.isMinAmount"
+                        />
+                        <label [for]="vendorService.serviceId + '_isMinAmount'"
+                            >Is min amount</label
+                        >
+                    </div>
+                    <div class="col-1">
+                        <fa-icon
+                            [icon]="fontIcons['faTrash']"
+                            class="cursor-pointer"
+                            (click)="
+                                deleteVendorService(
+                                    $event,
+                                    vendorService.serviceId
+                                )
+                            "
+                        ></fa-icon>
+                    </div>
+                </div>
+            </div>
+            <div
+                *ngIf="!vendorServices.length"
+                class="vendor-services border d-flex justify-content-center align-items-center"
+            >
+                <button
+                    class="btn btn-success"
+                    type="button"
+                    (click)="addNewService($event)"
+                >
+                    + Add Service
+                </button>
+            </div>
+        </div>
+
+        <div class="form-group col-12">
+            <app-image-list
+                *ngIf="vendorImages.length"
+                [images]="vendorImages"
+                (updateSelectedFiles)="imagesSelected($event)"
+                (deleteSelectedImage)="deleteSelectedImage($event)"
+            ></app-image-list>
+            <app-file-drag-and-drop
+                *ngIf="!vendorImages.length"
+                labelName="Select Images"
+                (updateSelectedFiles)="imagesSelected($event)"
+            ></app-file-drag-and-drop>
+        </div>
+
+        <div class="form-group col-6">
+            <label for="discount" class="col-form-label">Discounts</label>
+            <select
+                class="form-control"
+                #discount="ngModel"
+                [ngModel]="vendor.discount"
+                name="discount"
+                multiple
+            >
+                <option default selected disabled value="">
+                    Please select discounts
+                </option>
+                <option
+                    *ngFor="let discount of discounts"
+                    [value]="discount._id"
+                >
+                    {{ discount.name }}
+                </option>
+            </select>
+        </div>
+
+        <div
+            class="form-group col-6 d-flex align-items-center justify-content-center"
+        >
+            <input
+                type="checkbox"
+                class="cursor-pointer"
+                #discount="ngModel"
+                name="isPickupAvailable"
+                [ngModel]="vendor.isPickupAvailable"
+            />
+            <label for="isPickupAvailable" class="mx-1"
+                >Is Pickup Available</label
+            >
+        </div>
+
+        <div class="col-12">
+            <div class="float-end">
+                <button
+                    type="button"
+                    class="btn btn-secondary mx-2"
+                    (click)="discardAddEdit($event)"
+                >
+                    Discard
+                </button>
+                <button class="btn btn-success mx-2" type="submit">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

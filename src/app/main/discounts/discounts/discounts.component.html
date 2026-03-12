@@ -1,0 +1,50 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="active breadcrumb-item">Discounts</li>
+</ul>
+
+<div class="container-fluid bg-body">
+    <div>
+        <div class="float-end">
+            <a class="btn btn-success" href="" routerLink="./add"
+                >+ Add Discounts</a
+            >
+        </div>
+    </div>
+    <div>
+        <ngx-table
+            [data]="data"
+            #table
+            [configuration]="configuration"
+            [columns]="columns"
+        >
+            <ng-template let-row let-index="index">
+                <td>
+                    <div>{{ row.name }}</div>
+                </td>
+                <td>
+                    <div>{{ row.description }}</div>
+                </td>
+                <td>
+                    <div>{{ row.percentage }}%</div>
+                </td>
+                <td>
+                    <div>{{ row.isActive }}</div>
+                </td>
+                <td>
+                    <div>
+                        <button
+                            class="border-0 bg-transparent"
+                            (click)="editDiscount($event, row._id)"
+                        >
+                            <fa-icon
+                                [icon]="fontIcons['faEdit']"
+                                class="text-success mx-2"
+                            ></fa-icon>
+                        </button>
+                    </div>
+                </td>
+            </ng-template>
+        </ngx-table>
+    </div>
+</div>

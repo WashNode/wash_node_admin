@@ -1,0 +1,13 @@
+.image-container {
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    border: dotted 1px var(--bs-success-border-subtle);
+    padding: 10px;
+    border-radius: 10px;
+    max-height: 250px;
+    & > .delete-icon {
+        display: none;
+    }
+    &:hover > .delete-icon {
+        display: block;
+    }
+}

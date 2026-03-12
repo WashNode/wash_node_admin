@@ -1,0 +1,59 @@
+/* You can add global styles to this file, and also import other style files */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(238, 152, 152, 0.684);
+    transition:
+        opacity 0.75s,
+        visibility 0.75s;
+    z-index: 1;
+}
+
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader::after {
+    content: "";
+    width: 75px;
+    height: 75px;
+    border: 10px solid #dddddd;
+    border-top-color: red;
+    border-radius: 50%;
+    animation: loading 1s ease infinite;
+}
+
+@keyframes loading {
+    from {
+        transform: rotate(0turn);
+    }
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+.heigth-100vh {
+    height: 100vh;
+}
+
+.row {
+    --bs-gutter-y: 1.5rem !important;
+    div {
+        box-sizing: border-box;
+    }
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.resize-none {
+    resize: none;
+}

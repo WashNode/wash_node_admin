@@ -1,0 +1,59 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="active breadcrumb-item">Vendors</li>
+</ul>
+
+<div class="container-fluid bg-body">
+    <div>
+        <div class="float-end">
+            <a class="btn btn-success" href="" routerLink="./add"
+                >+ Add Vendor</a
+            >
+        </div>
+    </div>
+    <div>
+        <ngx-table
+            [data]="data"
+            #table
+            [configuration]="configuration"
+            [columns]="columns"
+        >
+            <ng-template let-row let-index="index">
+                <td>
+                    <div>{{ row.shopName }}</div>
+                </td>
+                <td>
+                    <div>{{ row.ownerName }}</div>
+                </td>
+                <td>
+                    <div>{{ row.email }}</div>
+                </td>
+                <td>
+                    <div>{{ row.phoneNumber }}</div>
+                </td>
+                <td>
+                    <div>{{ row.establishmentYear }}</div>
+                </td>
+                <td>
+                    <div class="cursor-pointer">
+                        <fa-icon
+                            [icon]="fontIcons['faCar']"
+                            (click)="showBookings($event, row._id)"
+                            class="mx-2"
+                        ></fa-icon>
+                        <fa-icon
+                            [icon]="fontIcons['faEdit']"
+                            (click)="editVendor($event, row._id)"
+                            class="mx-2"
+                        ></fa-icon>
+                        <fa-icon
+                            [icon]="fontIcons['faTrash']"
+                            (click)="deleteVendor($event, row._id)"
+                            class="mx-2"
+                        ></fa-icon>
+                    </div>
+                </td>
+            </ng-template>
+        </ngx-table>
+    </div>
+</div>

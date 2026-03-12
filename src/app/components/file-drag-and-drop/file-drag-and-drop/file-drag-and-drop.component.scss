@@ -1,0 +1,18 @@
+.dropzone {
+    height: 200px;
+    display: table;
+    width: 100%;
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    border: dotted 1px var(--bs-success-border-subtle);
+}
+
+::ng-deep .ngx-file-drop__drop-zone {
+    height: 100% !important;
+    border: 0 !important;
+}
+
+::ng-deep .ngx-file-drop__content {
+    height: auto !important;
+    overflow: auto;
+    padding: 20px;
+}

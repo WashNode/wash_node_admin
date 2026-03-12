@@ -1,0 +1,44 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="active breadcrumb-item">Dashboard</li>
+</ul>
+
+<div class="container-fluid bg-body">
+    <div class="row">
+        <div class="col-3">
+            <app-dashboard-card
+                [icon]="fontIcons['faUser']"
+                label="Total Vendors"
+                [cardCount]="cardCounts['vendorCount']"
+            ></app-dashboard-card>
+        </div>
+        <div class="col-3">
+            <app-dashboard-card
+                [icon]="fontIcons['faUser']"
+                label="Total Customers"
+                [cardCount]="cardCounts['customerCount']"
+            ></app-dashboard-card>
+        </div>
+        <div class="col-3">
+            <app-dashboard-card
+                [icon]="fontIcons['faAddressCard']"
+                label="New Bookings"
+                [cardCount]="cardCounts['newBookings']"
+            ></app-dashboard-card>
+        </div>
+        <div class="col-3">
+            <app-dashboard-card
+                [icon]="fontIcons['faAddressCard']"
+                label="Total Bookings"
+                [cardCount]="cardCounts['totalBookings']"
+            ></app-dashboard-card>
+        </div>
+        <div class="col-3">
+            <app-dashboard-card
+                [icon]="fontIcons['faWrench']"
+                label="Total Services"
+                [cardCount]="cardCounts['serviceCount']"
+            ></app-dashboard-card>
+        </div>
+    </div>
+</div>

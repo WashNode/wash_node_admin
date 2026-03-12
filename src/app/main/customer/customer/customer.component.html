@@ -1,0 +1,82 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="active breadcrumb-item">Customers</li>
+</ul>
+
+<div class="container-fluid bg-body">
+    <div class="d-flex justify-content-end">
+        <div class="col-2">
+            <button class="btn btn-success" (click)="exportReport($event)">
+                <span>Export</span>
+                <span>
+                    <fa-icon
+                        [icon]="fontIcons['faFileExport']"
+                        class="mx-2 text-light cursor-pointer"
+                    ></fa-icon>
+                </span>
+            </button>
+        </div>
+    </div>
+    <div>
+        <ngx-table
+            [data]="data"
+            #table
+            [configuration]="configuration"
+            [columns]="columns"
+            [detailsTemplate]="detailsTemplate"
+        >
+            <ng-template let-row let-index="index">
+                <td>
+                    <div>{{ row.displayName || row.name || "--" }}</div>
+                </td>
+                <td>
+                    <div>{{ row.email }}</div>
+                </td>
+                <td>
+                    <div>{{ row.phoneNumber }}</div>
+                </td>
+                <td>
+                    <div>
+                        <fa-icon
+                            [icon]="fontIcons['faCar']"
+                            (click)="showBookings($event, row._id)"
+                            class="mx-2 cursor-pointer"
+                        ></fa-icon>
+                        <fa-icon
+                            [icon]="
+                                toggledRows.has(index)
+                                    ? fontIcons['faArrowUp']
+                                    : fontIcons['faArrowDown']
+                            "
+                            class="bg-success p-2 rounded-1 text-light cursor-pointer"
+                            (click)="expandRow($event, index)"
+                        ></fa-icon>
+                    </div>
+                </td>
+            </ng-template>
+        </ngx-table>
+    </div>
+</div>
+
+<ng-template #detailsTemplate let-row>
+    <div class="panel panel-default my-3">
+        <div class="panel-body">
+            <div class="row justify-content-start">
+                <div class="col-md-5 border shadow-sm p-3">
+                    <div class="fs-6 fw-bold">Address</div>
+                    <div>
+                        {{ row.address || "--" }}
+                    </div>
+                    <div class="fs-6 fw-bold">City</div>
+                    <div>
+                        {{ row.city || "--" }}
+                    </div>
+                    <div class="fs-6 fw-bold">Pincode</div>
+                    <div>
+                        {{ row.pincode || "--" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

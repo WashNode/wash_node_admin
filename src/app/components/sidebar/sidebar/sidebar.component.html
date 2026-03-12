@@ -1,0 +1,83 @@
+<div class="bg-dark vh-100">
+    <div>
+        <div class="text-light bg-success" routerLink="/">
+            <h2 class="text-left p-2">Go2wash</h2>
+        </div>
+        <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/dashboard']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faDashboard']"></fa-icon>
+                <span class="mx-2">Dashboard</span>
+            </a>
+        </div>
+
+        <!-- <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/customers']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faUser']"></fa-icon>
+                <span class="mx-2">Customers</span>
+            </a>
+        </div> -->
+
+        <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/vendors']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faUser']"></fa-icon>
+                <span class="mx-2">Vendors</span>
+            </a>
+        </div>
+
+        <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/services']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faWrench']"></fa-icon>
+                <span class="mx-2">Services</span>
+            </a>
+        </div>
+
+        <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/bookings']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faCheckCircle']"></fa-icon>
+                <span class="mx-2">Bookings</span>
+            </a>
+        </div>
+
+        <!-- <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/reviews']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faStar']"></fa-icon>
+                <span class="mx-2">Reviews</span>
+            </a>
+        </div> -->
+
+        <div routerLinkActive="bg-success" class="m-2 p-2">
+            <a
+                [routerLink]="['/discounts']"
+                href=""
+                class="text-light text-decoration-none"
+            >
+                <fa-icon [icon]="fontIcons['faPercent']"></fa-icon>
+                <span class="mx-2">Discounts</span>
+            </a>
+        </div>
+    </div>
+</div>

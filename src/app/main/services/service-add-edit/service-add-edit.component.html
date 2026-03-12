@@ -1,0 +1,89 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="breadcrumb-item"><a routerLink="/services">Services</a></li>
+    <li class="active breadcrumb-item">{{ type }}</li>
+</ul>
+
+<div class="container-fluid bg-light p-3">
+    <form #serviceForm="ngForm" (submit)="onSubmit(serviceForm)" class="row">
+        <div class="form-group col-6">
+            <label for="serviceName" class="col-form-label">Service Name</label>
+            <input
+                type="text"
+                required
+                #serviceName="ngModel"
+                class="form-control"
+                placeholder="Service Name"
+                name="serviceName"
+                [ngModel]="service.serviceName"
+            />
+            <span
+                class="help-block"
+                *ngIf="serviceForm.submitted && serviceName.invalid"
+            >
+                {{ serviceName.invalid ? "Service Name is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="servicePrice" class="col-form-label"
+                >Service Price</label
+            >
+            <input
+                type="number"
+                required
+                #servicePrice="ngModel"
+                [ngModel]="service.servicePrice"
+                class="form-control"
+                placeholder="Service Price"
+                name="servicePrice"
+            />
+            <span
+                class="help-block"
+                *ngIf="serviceForm.submitted && servicePrice.invalid"
+            >
+                {{ servicePrice.invalid ? "Service Price is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-12">
+            <label for="serviceIncludes" class="col-form-label"
+                >Service Includes</label
+            >
+            <textarea
+                name="serviceIncludes"
+                #serviceIncludes="ngModel"
+                [ngModel]="service.serviceIncludes"
+                class="form-control"
+                placeholder="Service Includes (Services by comma splitter)"
+                id=""
+                cols="30"
+                rows="3"
+            ></textarea>
+            <span>Add services by comma splitter</span>
+            <span
+                class="help-block"
+                *ngIf="serviceForm.submitted && serviceIncludes.invalid"
+            >
+                {{
+                    serviceIncludes.invalid
+                        ? "Service Includes is required"
+                        : ""
+                }}
+            </span>
+        </div>
+
+        <div class="col-12">
+            <div class="float-end">
+                <button
+                    type="button"
+                    class="btn btn-secondary mx-2"
+                    (click)="discardAddEdit($event)"
+                >
+                    Discard
+                </button>
+                <button class="btn btn-success mx-2" type="submit">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

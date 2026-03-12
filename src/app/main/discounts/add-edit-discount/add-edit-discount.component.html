@@ -1,0 +1,93 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="breadcrumb-item"><a routerLink="/discounts">Discount</a></li>
+    <li class="active breadcrumb-item">{{ type }}</li>
+</ul>
+
+<div class="container-fluid bg-light p-3">
+    <form #discountForm="ngForm" (submit)="onSubmit(discountForm)" class="row">
+        <div class="form-group col-6">
+            <label for="name" class="col-form-label">Discount Name</label>
+            <input
+                type="text"
+                required
+                #name="ngModel"
+                class="form-control"
+                placeholder="Discount Name"
+                name="name"
+                [ngModel]="discount.name"
+            />
+            <span
+                class="help-block"
+                *ngIf="discountForm.submitted && name.invalid"
+            >
+                {{ name.invalid ? "Discount Name is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="description" class="col-form-label">Description</label>
+            <input
+                type="text"
+                required
+                #description="ngModel"
+                [ngModel]="discount.description"
+                class="form-control"
+                placeholder="Description"
+                name="description"
+            />
+            <span
+                class="help-block"
+                *ngIf="discountForm.submitted && description.invalid"
+            >
+                {{ description.invalid ? "Description is required" : "" }}
+            </span>
+        </div>
+
+        <div class="form-group col-6">
+            <label for="percentage" class="col-form-label">Perentage</label>
+            <input
+                type="number"
+                required
+                #percentage="ngModel"
+                [ngModel]="discount.percentage"
+                class="form-control"
+                placeholder="Percentage"
+                name="percentage"
+            />
+            <span
+                class="help-block"
+                *ngIf="discountForm.submitted && percentage.invalid"
+            >
+                {{ percentage.invalid ? "Percentage is required" : "" }}
+            </span>
+        </div>
+
+        <div
+            class="form-group col-6 d-flex justify-content-center align-items-center"
+        >
+            <input
+                type="checkbox"
+                class="cursor-pointer"
+                name="isActive"
+                #isActive="ngModel"
+                [ngModel]="discount.isActive"
+            />
+            <label for="isActive">Is Active</label>
+        </div>
+
+        <div class="col-12">
+            <div class="float-end">
+                <button
+                    type="button"
+                    class="btn btn-secondary mx-2"
+                    (click)="discardAddEdit($event)"
+                >
+                    Discard
+                </button>
+                <button class="btn btn-success mx-2" type="submit">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

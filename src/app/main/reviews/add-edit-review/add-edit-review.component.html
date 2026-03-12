@@ -1,0 +1,83 @@
+<ul class="breadcrumb bg-light p-2">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="breadcrumb-item"><a routerLink="/reviews">Reviews</a></li>
+    <li class="active breadcrumb-item">{{ type }}</li>
+</ul>
+
+<div class="container-fluid bg-light p-3">
+    <form #reviewForm="ngForm" (submit)="onSubmit(reviewForm)" class="row">
+        <div class="form-group col-6">
+            <label for="reviewerName" class="col-form-label"
+                >Reviewer Name</label
+            >
+            <input
+                type="text"
+                required
+                #reviewerName="ngModel"
+                class="form-control"
+                placeholder="Reviewer Name"
+                name="reviewerName"
+                [ngModel]="userReview.reviewerName"
+            />
+            <span
+                class="help-block"
+                *ngIf="reviewForm.submitted && reviewerName.invalid"
+            >
+                {{ reviewerName.invalid ? "Review Name is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-6">
+            <label for="title" class="col-form-label">Title</label>
+            <input
+                type="text"
+                required
+                #title="ngModel"
+                [ngModel]="userReview.title"
+                class="form-control"
+                placeholder="Title"
+                name="title"
+            />
+            <span
+                class="help-block"
+                *ngIf="reviewForm.submitted && title.invalid"
+            >
+                {{ title.invalid ? "Title is required" : "" }}
+            </span>
+        </div>
+        <div class="form-group col-12">
+            <label for="review" class="col-form-label">Review</label>
+            <textarea
+                name="review"
+                #review="ngModel"
+                [ngModel]="userReview.review"
+                class="form-control"
+                placeholder="Review"
+                id=""
+                cols="30"
+                rows="3"
+                required=""
+            ></textarea>
+            <span
+                class="help-block"
+                *ngIf="reviewForm.submitted && review.invalid"
+            >
+                {{ review.invalid ? "Review is required" : "" }}
+            </span>
+        </div>
+
+        <div class="col-12">
+            <div class="float-end">
+                <button
+                    type="button"
+                    class="btn btn-secondary mx-2"
+                    (click)="discardAddEdit($event)"
+                >
+                    Discard
+                </button>
+                <button class="btn btn-success mx-2" type="submit">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
